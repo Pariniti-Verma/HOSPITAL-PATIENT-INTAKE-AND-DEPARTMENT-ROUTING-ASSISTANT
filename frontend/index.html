@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#13233F">
+  <title>Apex Care | Outpatient front desk</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FFC93C'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%2313233F'/%3E%3C/svg%3E">
+  <link rel="preload" href="/static/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+
+  <!-- Icon sprite (stroke icons, inherits currentColor). No emoji are used anywhere in the UI. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+      <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+      <symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+      <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol>
+      <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></symbol>
+      <symbol id="i-ear" viewBox="0 0 24 24"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></symbol>
+      <symbol id="i-bone" viewBox="0 0 24 24"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></symbol>
+      <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    
+      <symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+      <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app-container">
+
+    <header class="top-nav">
+      <div class="brand">
+        <div class="brand-logo"><svg class="icon icon-lg"><use href="#i-plus"/></svg></div>
+        <div class="brand-text">
+          <div class="brand-title">Apex Care</div>
+          <div class="brand-subtitle">Outpatient front desk</div>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <div class="status-pill status-online" id="system-status-pill" title="Backend status">
+          <span class="pulse-dot"></span>
+          <span id="system-status-text">Connecting</span>
+        </div>
+        <div class="status-pill status-ai" id="ai-status-pill" title="Language model in use">
+          <svg class="icon"><use href="#i-cpu"/></svg>
+          <span id="ai-status-text">Checking model</span>
+        </div>
+        <div class="emergency-pill" title="In an emergency, go to the nearest emergency department or call 112">
+          <svg class="icon"><use href="#i-alert"/></svg>
+          <span><span class="em-label">Emergency </span><strong>112</strong></span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-secondary btn-sm" id="btn-open-records" aria-label="Patient registry">
+          <svg class="icon"><use href="#i-users"/></svg><span class="btn-label">Registry</span>
+        </button>
+        <button class="btn btn-secondary btn-sm" id="btn-open-docs" aria-label="Knowledge base">
+          <svg class="icon"><use href="#i-book"/></svg><span class="btn-label">Knowledge base</span>
+        </button>
+        <button class="btn btn-secondary btn-sm" id="btn-open-settings" aria-label="Settings">
+          <svg class="icon"><use href="#i-settings"/></svg><span class="btn-label">Settings</span>
+        </button>
+        <button class="btn btn-outline-danger btn-sm" id="btn-reset-session" aria-label="Start a new patient">
+          <svg class="icon"><use href="#i-rotate"/></svg><span class="btn-label">New patient</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile / tablet view switcher -->
+    <nav class="view-tabs" id="view-tabs" aria-label="Switch view">
+      <button class="view-tab active" data-view="chat" aria-pressed="true">
+        <svg class="icon"><use href="#i-stethoscope"/></svg> Chat
+      </button>
+      <button class="view-tab" data-view="case" aria-pressed="false">
+        <svg class="icon"><use href="#i-clipboard"/></svg> Behind the scenes
+        <span class="tab-dot" id="case-tab-dot" hidden></span>
+      </button>
+    </nav>
+
+    <main class="main-content" id="main-content" data-view="chat">
+
+      <!-- Chat -->
+      <section class="chat-section" aria-label="Patient consultation">
+
+        <div class="preset-chips-container">
+          <div class="hero">
+            <h1 class="hero-title">Hi, what brings you in today?</h1>
+            <p class="hero-sub">Tell me what is going on in your own words. I will ask a few questions, check for anything urgent, and point you to the right department.</p>
+            <div class="dept-row" aria-label="Departments I can route you to">
+              <span class="dept-tag" data-dept="Cardiology"><svg class="icon"><use href="#i-heart"/></svg>Cardiology</span>
+              <span class="dept-tag" data-dept="Orthopaedics"><svg class="icon"><use href="#i-bone"/></svg>Orthopaedics</span>
+              <span class="dept-tag" data-dept="Neurology"><svg class="icon"><use href="#i-zap"/></svg>Neurology</span>
+              <span class="dept-tag" data-dept="Gastroenterology"><svg class="icon"><use href="#i-coffee"/></svg>Gastroenterology</span>
+              <span class="dept-tag" data-dept="Dermatology"><svg class="icon"><use href="#i-droplet"/></svg>Dermatology</span>
+              <span class="dept-tag" data-dept="Pulmonology"><svg class="icon"><use href="#i-wind"/></svg>Pulmonology</span>
+              <span class="dept-tag" data-dept="Ophthalmology"><svg class="icon"><use href="#i-eye"/></svg>Ophthalmology</span>
+              <span class="dept-tag" data-dept="ENT"><svg class="icon"><use href="#i-ear"/></svg>ENT</span>
+              <span class="dept-tag" data-dept="General Medicine"><svg class="icon"><use href="#i-stethoscope"/></svg>General Medicine</span>
+            </div>
+          </div>
+
+          <span class="preset-label">Or try a sample patient</span>
+          <div class="preset-chips" role="group" aria-label="Sample patients">
+            <button class="chip" data-preset="ortho"><span class="chip-icon"><svg class="icon"><use href="#i-bone"/></svg></span><span class="chip-text"><span class="chip-title">Knee pain</span><span class="chip-sub">Sharp pain for 3 weeks after running</span></span></button>
+            <button class="chip" data-preset="cardio"><span class="chip-icon"><svg class="icon"><use href="#i-heart"/></svg></span><span class="chip-text"><span class="chip-title">Palpitations</span><span class="chip-sub">Heart fluttering for 2 weeks</span></span></button>
+            <button class="chip" data-preset="ent"><span class="chip-icon"><svg class="icon"><use href="#i-ear"/></svg></span><span class="chip-text"><span class="chip-title">Ear pain</span><span class="chip-sub">Pressure and ringing for 4 days</span></span></button>
+            <button class="chip" data-preset="derma"><span class="chip-icon"><svg class="icon"><use href="#i-droplet"/></svg></span><span class="chip-text"><span class="chip-title">Skin rash</span><span class="chip-sub">Dry, itchy elbows for 10 days</span></span></button>
+            <button class="chip chip-returning" data-preset="returning"><span class="chip-icon"><svg class="icon"><use href="#i-repeat"/></svg></span><span class="chip-text"><span class="chip-title">Returning patient</span><span class="chip-sub">See how past visits are remembered</span></span></button>
+            <button class="chip chip-urgent" data-preset="urgent"><span class="chip-icon"><svg class="icon"><use href="#i-alert"/></svg></span><span class="chip-text"><span class="chip-title">Emergency symptoms</span><span class="chip-sub">Watch the safety gate stop everything</span></span></button>
+          </div>
+        </div>
+
+        <div class="messages-container" id="messages-container" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+        <div class="input-container">
+          <form class="chat-input-form" id="chat-form">
+            <label for="message-input" class="sr-only">Describe your concern</label>
+            <textarea id="message-input" placeholder="Type your message" rows="1" required></textarea>
+            <div class="input-controls">
+              <button type="button" class="btn-icon" id="btn-voice" title="Dictate (where supported)" aria-label="Dictate message">
+                <svg class="icon icon-lg"><use href="#i-mic"/></svg>
+              </button>
+              <button type="submit" class="btn btn-primary" id="btn-send">
+                <span class="send-label">Send</span>
+                <svg class="icon"><use href="#i-send"/></svg>
+              </button>
+            </div>
+          </form>
+          <div class="disclaimer-bar">
+            <svg class="icon"><use href="#i-shield"/></svg>
+            <span>A routing aid, not a diagnosis. Please consult a qualified medical professional.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard -->
+      <aside class="dashboard-section" aria-label="Case and agent activity">
+        <div class="dashboard-scroll">
+
+          <div class="panel-intro">
+            <h2>Behind the scenes</h2>
+            <p>Six agents take turns on every message. Watch them work.</p>
+          </div>
+
+          <div class="card card-pipeline">
+            <div class="card-header">
+              <div class="card-title"><svg class="icon"><use href="#i-compass"/></svg>Agent pipeline</div>
+              <span class="badge" id="pipeline-status-badge">Ready</span>
+            </div>
+            <div class="card-body">
+              <ol class="pipeline-stepper" id="pipeline-stepper">
+                <li class="step-node" id="step-1"><div class="step-indicator">1</div><div class="step-content"><div class="step-name">Intake agent</div><div class="step-sub">Collects your details</div></div><div class="step-status" id="step-status-1"></div></li>
+                <li class="step-node" id="step-2"><div class="step-indicator">2</div><div class="step-content"><div class="step-name">Safety gate</div><div class="step-sub">Checks every message for emergencies</div></div><div class="step-status" id="step-status-2"></div></li>
+                <li class="step-node" id="step-3"><div class="step-indicator">3</div><div class="step-content"><div class="step-name">Records memory</div><div class="step-sub">Recognises returning patients</div></div><div class="step-status" id="step-status-3"></div></li>
+                <li class="step-node" id="step-4"><div class="step-indicator">4</div><div class="step-content"><div class="step-name">Triage router</div><div class="step-sub">Picks one of 9 departments</div></div><div class="step-status" id="step-status-4"></div></li>
+                <li class="step-node" id="step-5"><div class="step-indicator">5</div><div class="step-content"><div class="step-name">Information agent (RAG)</div><div class="step-sub">Looks up visit prep in hospital documents</div></div><div class="step-status" id="step-status-5"></div></li>
+                <li class="step-node" id="step-6"><div class="step-indicator">6</div><div class="step-content"><div class="step-name">Appointment agent</div><div class="step-sub">Offers and books a slot</div></div><div class="step-status" id="step-status-6"></div></li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="card card-file">
+            <div class="card-header">
+              <div class="card-title"><svg class="icon"><use href="#i-user"/></svg>Patient file</div>
+              <span class="badge badge-neutral" id="case-status-badge">Intake</span>
+            </div>
+            <div class="card-body">
+              <dl class="case-meta-grid">
+                <div class="meta-item"><dt class="meta-label">Name</dt><dd class="meta-value" id="meta-name">—</dd></div>
+                <div class="meta-item"><dt class="meta-label">Age / sex</dt><dd class="meta-value" id="meta-age-sex">—</dd></div>
+                <div class="meta-item"><dt class="meta-label">Phone</dt><dd class="meta-value" id="meta-phone">—</dd></div>
+                <div class="meta-item"><dt class="meta-label">Duration</dt><dd class="meta-value" id="meta-duration">—</dd></div>
+              </dl>
+              <div class="meta-block">
+                <span class="meta-label">Main concern</span>
+                <div class="meta-concern-box" id="meta-concern">Waiting for the patient to describe it</div>
+              </div>
+              <div class="meta-block">
+                <span class="meta-label">Department</span>
+                <div class="meta-department-pill" id="meta-department">Not routed yet</div>
+              </div>
+              <div class="meta-block" id="meta-booking-block" hidden>
+                <span class="meta-label">Confirmed booking</span>
+                <div class="meta-booking-box" id="meta-booking">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-audit">
+            <div class="card-header">
+              <div class="card-title"><svg class="icon"><use href="#i-file"/></svg>Audit trail</div>
+              <span class="text-muted text-xs" id="audit-count">0 events</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="audit-log-container" id="audit-log-container">
+                <div class="audit-empty">Nothing yet. Send a message and every step shows up here.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal-backdrop" id="modal-records" role="dialog" aria-modal="true" aria-labelledby="title-records" hidden>
+      <div class="modal-dialog modal-lg">
+        <div class="modal-header">
+          <h2 class="modal-title" id="title-records"><svg class="icon"><use href="#i-database"/></svg>Patient registry</h2>
+          <button class="btn-close" data-close="modal-records" aria-label="Close"><svg class="icon icon-lg"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="records-modal-tabs" role="tablist">
+            <button class="tab-btn active" id="tab-patients" role="tab">Registered patients</button>
+            <button class="tab-btn" id="tab-bookings" role="tab">Appointments</button>
+          </div>
+          <div class="records-table-container" id="records-table-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-docs" role="dialog" aria-modal="true" aria-labelledby="title-docs" hidden>
+      <div class="modal-dialog modal-lg">
+        <div class="modal-header">
+          <h2 class="modal-title" id="title-docs"><svg class="icon"><use href="#i-book"/></svg>Hospital knowledge base</h2>
+          <button class="btn-close" data-close="modal-docs" aria-label="Close"><svg class="icon icon-lg"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="modal-body docs-modal-body">
+          <nav class="docs-sidebar" id="docs-sidebar" aria-label="Documents"></nav>
+          <article class="docs-content" id="docs-content">
+            <div class="docs-placeholder">Pick a document to read its visit guidelines.</div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="title-settings" hidden>
+      <div class="modal-dialog modal-md">
+        <div class="modal-header">
+          <h2 class="modal-title" id="title-settings"><svg class="icon"><use href="#i-settings"/></svg>AI settings</h2>
+          <button class="btn-close" data-close="modal-settings" aria-label="Close"><svg class="icon icon-lg"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="modal-body">
+          <form id="settings-form" autocomplete="off">
+            <div class="form-group">
+              <label for="input-api-key">Gemini API key</label>
+              <input type="password" id="input-api-key" class="form-control" placeholder="Paste a key to switch Gemini on" autocomplete="off">
+              <small class="form-hint">Kept in server memory for this run only. Without a key, the built-in rule-based fallback answers instead. After adding a key, rebuild the index with <code>python -m backend.rag.ingest</code> so document search uses Gemini embeddings.</small>
+            </div>
+            <div class="form-group">
+              <label for="input-model">Gemini model</label>
+              <input type="text" id="input-model" class="form-control" list="model-options" spellcheck="false">
+              <datalist id="model-options">
+                <option value="gemini-3.5-flash-lite"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <span class="label-like">Document search</span>
+              <div class="setting-info-box">
+                <div>Chunks indexed <strong id="settings-chunks-count">—</strong></div>
+                <div>Embedding model <strong id="settings-embedding-model">—</strong></div>
+                <div>Storage <strong>Local JSON file, cosine search</strong></div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-close="modal-settings">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save settings</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="assertive"></div>
+  </div>
+
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>

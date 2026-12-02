@@ -1,0 +1,188 @@
+{
+  "Cardiology": [
+    {
+      "slot_id": "CARD-01",
+      "doctor": "Dr. Sarah Jenkins, MD (Cardiologist)",
+      "date": "Tomorrow",
+      "time": "09:30 AM",
+      "room": "Building A, Suite 204",
+      "status": "available"
+    },
+    {
+      "slot_id": "CARD-02",
+      "doctor": "Dr. Sarah Jenkins, MD (Cardiologist)",
+      "date": "Tomorrow",
+      "time": "11:15 AM",
+      "room": "Building A, Suite 204",
+      "status": "available"
+    },
+    {
+      "slot_id": "CARD-03",
+      "doctor": "Dr. Marcus Vance, FACC",
+      "date": "In 2 Days",
+      "time": "02:00 PM",
+      "room": "Building A, Suite 208",
+      "status": "available"
+    }
+  ],
+  "Orthopaedics": [
+    {
+      "slot_id": "ORT-01",
+      "doctor": "Dr. Robert Chen, MD (Orthopaedic Specialist)",
+      "date": "Tomorrow",
+      "time": "10:30 AM",
+      "room": "West Wing, Clinic 102",
+      "status": "available"
+    },
+    {
+      "slot_id": "ORT-02",
+      "doctor": "Dr. Robert Chen, MD (Orthopaedic Specialist)",
+      "date": "Tomorrow",
+      "time": "02:45 PM",
+      "room": "West Wing, Clinic 102",
+      "status": "available"
+    },
+    {
+      "slot_id": "ORT-03",
+      "doctor": "Dr. Elena Rostova, Ortho Surgeon",
+      "date": "In 2 Days",
+      "time": "11:00 AM",
+      "room": "West Wing, Clinic 105",
+      "status": "available"
+    }
+  ],
+  "Neurology": [
+    {
+      "slot_id": "NEU-01",
+      "doctor": "Dr. Aris Thorne, Neurologist",
+      "date": "Tomorrow",
+      "time": "01:15 PM",
+      "room": "Tower 3, Level 4",
+      "status": "available"
+    },
+    {
+      "slot_id": "NEU-02",
+      "doctor": "Dr. Priya Nair, MD",
+      "date": "In 2 Days",
+      "time": "10:00 AM",
+      "room": "Tower 3, Level 4",
+      "status": "available"
+    }
+  ],
+  "Gastroenterology": [
+    {
+      "slot_id": "GAS-01",
+      "doctor": "Dr. Miriam Al-Mansoor, MD",
+      "date": "Tomorrow",
+      "time": "09:00 AM",
+      "room": "Digestive Health Pavilion, Rm 12",
+      "status": "available"
+    },
+    {
+      "slot_id": "GAS-02",
+      "doctor": "Dr. David Gallagher, MD",
+      "date": "In 2 Days",
+      "time": "03:30 PM",
+      "room": "Digestive Health Pavilion, Rm 14",
+      "status": "available"
+    }
+  ],
+  "Dermatology": [
+    {
+      "slot_id": "DER-01",
+      "doctor": "Dr. Hannah Bailey, FAAD",
+      "date": "Tomorrow",
+      "time": "11:30 AM",
+      "room": "Outpatient Pavilion, Suite 3B",
+      "status": "available"
+    },
+    {
+      "slot_id": "DER-02",
+      "doctor": "Dr. Liam Scott, MD",
+      "date": "In 2 Days",
+      "time": "04:15 PM",
+      "room": "Outpatient Pavilion, Suite 3C",
+      "status": "available"
+    }
+  ],
+  "Pulmonology": [
+    {
+      "slot_id": "PUL-01",
+      "doctor": "Dr. Angela Rivera, MD (Chest Physician)",
+      "date": "Tomorrow",
+      "time": "10:00 AM",
+      "room": "Respiratory Center, Suite 410",
+      "status": "available"
+    },
+    {
+      "slot_id": "PUL-02",
+      "doctor": "Dr. Angela Rivera, MD (Chest Physician)",
+      "date": "In 2 Days",
+      "time": "01:30 PM",
+      "room": "Respiratory Center, Suite 410",
+      "status": "available"
+    }
+  ],
+  "Ophthalmology": [
+    {
+      "slot_id": "OPH-01",
+      "doctor": "Dr. Gregory Meyer, MD (Ophthalmologist)",
+      "date": "Tomorrow",
+      "time": "08:45 AM",
+      "room": "Vision Institute, Suite 101",
+      "status": "available"
+    },
+    {
+      "slot_id": "OPH-02",
+      "doctor": "Dr. Sunita Patel, MD",
+      "date": "In 2 Days",
+      "time": "02:00 PM",
+      "room": "Vision Institute, Suite 103",
+      "status": "available"
+    }
+  ],
+  "ENT": [
+    {
+      "slot_id": "ENT-01",
+      "doctor": "Dr. Arthur Pendelton, MD (Otolaryngologist)",
+      "date": "Tomorrow",
+      "time": "10:15 AM",
+      "room": "Surgical Pavilion, Suite 212",
+      "status": "available"
+    },
+    {
+      "slot_id": "ENT-02",
+      "doctor": "Dr. Arthur Pendelton, MD (Otolaryngologist)",
+      "date": "In 2 Days",
+      "time": "03:00 PM",
+      "room": "Surgical Pavilion, Suite 212",
+      "status": "available"
+    }
+  ],
+  "General Medicine": [
+    {
+      "slot_id": "GEN-01",
+      "doctor": "Dr. Claire Sterling, MD (Primary Care Physician)",
+      "date": "Today",
+      "time": "04:30 PM",
+      "room": "Main Atrium, Desk 4",
+      "status": "available"
+    },
+    {
+      "slot_id": "GEN-02",
+      "doctor": "Dr. Claire Sterling, MD (Primary Care Physician)",
+      "date": "Tomorrow",
+      "time": "09:00 AM",
+      "room": "Main Atrium, Desk 4",
+      "status": "available"
+    },
+    {
+      "slot_id": "GEN-03",
+      "doctor": "Dr. Tariq Zimmerman, MD",
+      "date": "Tomorrow",
+      "time": "01:00 PM",
+      "room": "Main Atrium, Desk 6",
+      "status": "available"
+    }
+  ]
+}
